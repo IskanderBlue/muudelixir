@@ -388,7 +388,7 @@
   /* about / recipes / contact */
   .page-copy{max-width:560px;margin:0 auto;text-align:center}
   .founder-panel{
-    max-width:960px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;
+    max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
     align-items:center;gap:clamp(22px,4vw,56px);padding:clamp(18px,4.8vw,55px);
     border:1px solid rgba(143,93,34,.27);border-radius:26px;
     background:
@@ -403,13 +403,13 @@
   }
   .founder-portraits img{width:100%;height:auto;aspect-ratio:3/4;border-radius:100px 100px 9px 9px;background:#e8cba8}
   .founder-portraits figcaption{padding:8px 0 5px;text-align:center;font-family:var(--serif);font-size:1.18rem}
-  .founder-copy{color:var(--ink-soft);font-size:1.15rem}
-  .founder-placeholder{margin-top:18px;padding-top:18px;border-top:1px dashed rgba(143,93,34,.45);font-size:1rem;font-style:italic}
-  @media(max-width:700px){
+  .founder-copy{max-width:58ch;margin-inline:auto;color:var(--ink-soft);font-size:1.08rem}
+  .founder-copy p + p{margin-top:16px}
+  @media(max-width:760px){
     .founder-panel{grid-template-columns:1fr}
     .founder-portraits{width:min(100%,390px);margin-inline:auto}
-    .founder-copy{text-align:center}
   }
+  #recipes h2 .grad-text{padding-block:.1em}
   .recipe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
   .recipe-card{
     background:#fff9ef;border:1px solid rgba(140,97,54,.22);border-radius:20px;
@@ -781,8 +781,11 @@
         </figure>
       </div>
       <div class="founder-copy">
-        <p>Run by two fabulous ladies out of London, Ontario.</p>
-        <p class="founder-placeholder">Your shared About Us blurb goes here.</p>
+        <p>We’re Kendal and Bettina, two moms from London, Ontario. Four years ago, we were both in car accidents. We were dealing with soft-tissue injuries, inflammation, and concussions. Brain fog and fatigue made everyday life harder, and we had a lot of healing to do, physically and mentally.</p>
+        <p>There were still meals to make, kids’ activities to get to, and nights spent helping with homework, folding laundry, or washing dishes. We wanted a morning cup that would help us feel awake, focused, and clear right away, with steady energy for the rest of the day. We both knew the coffee jitters, the crash, and the reach for a second cup.</p>
+        <p>Over those four years, we made functional mushrooms part of our routines and refined the blend that became MUUD. What we were learning about inflammation and immune health helped guide the ingredients we chose.</p>
+        <p>Kendal has lived with dyslexia her whole life. Over those years, she noticed that reading became easier for her. She can now read along with stories and follow the lyrics while singing karaoke, two things she’d never been able to do before.</p>
+        <p>For Bettina, making a cup is a daily ritual for getting grounded through life’s ups and downs. It gives us a moment to pause, breathe, and recalibrate before whatever comes next. When we need a second cup of MUUD, we make one in the afternoon or evening. After years of finding ways to care for ourselves, we wanted to share that ritual with you, one delicious cup at a time.</p>
       </div>
     </div>
   </div>
@@ -792,7 +795,7 @@
 <section class="band" id="recipes">
   <div class="wrap">
     <div class="sec-head center">
-      <h2>MUUD <em>recipes.</em></h2>
+      <h2><span class="grad-text">MUUD <em>recipes.</em></span></h2>
       <p>Whisk MUUD Elixir into a warm mug or shake it into a cold glass.</p>
     </div>
     <div class="recipe-grid">
