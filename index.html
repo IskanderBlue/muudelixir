@@ -35,7 +35,6 @@
     color:var(--ink);
     background:var(--paper);
     line-height:1.6;
-    -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
     padding-bottom:var(--bar-h);
   }
@@ -77,10 +76,10 @@
   .nav-links{display:flex;gap:22px;align-items:center}
   .nav-links a{
     text-decoration:none;color:var(--ink);font-size:.82rem;
-    letter-spacing:.16em;text-transform:uppercase;font-weight:400;opacity:.8;
-    transition:opacity .2s;
+    letter-spacing:.16em;text-transform:uppercase;font-weight:400;
+    transition:color .2s;
   }
-  .nav-links a:hover{opacity:1}
+  .nav-links a:hover{color:var(--plum)}
   @media(max-width:1100px){
     .nav-toggle{display:flex}
     .nav-links{
@@ -101,12 +100,10 @@
   .hero-copy{max-width:560px}
   .hero .mark{
     display:inline-flex;width:min(100%,282px);margin-bottom:18px;
-    opacity:0;animation:rise .9s .1s forwards cubic-bezier(.2,.7,.2,1);
   }
   .hero .mark img{height:auto;width:100%;display:block}
   .ritual-line{
     display:flex;gap:16px;align-items:center;margin-bottom:22px;
-    opacity:0;animation:rise .9s .25s forwards cubic-bezier(.2,.7,.2,1);
   }
   .ritual-line span{
     font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--plum);
@@ -115,25 +112,22 @@
   h1{
     font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,6vw,4.4rem);
     line-height:1.02;letter-spacing:-.01em;margin-bottom:24px;color:#1c1f6e;
-    opacity:0;animation:rise 1s .35s forwards cubic-bezier(.2,.7,.2,1);
   }
   h1 em{font-style:italic;font-weight:400}
   .lede{
-    font-size:1.18rem;color:var(--ink-soft);max-width:49ch;margin-bottom:26px;font-weight:300;line-height:1.52;
-    opacity:0;animation:rise 1s .5s forwards cubic-bezier(.2,.7,.2,1);
+    font-size:1.18rem;color:var(--ink-soft);max-width:49ch;margin-bottom:26px;line-height:1.52;
   }
   .hero-cta{
     display:flex;gap:18px;align-items:center;flex-wrap:wrap;
-    opacity:0;animation:rise 1s .65s forwards cubic-bezier(.2,.7,.2,1);
   }
   .btn{
     display:inline-flex;align-items:center;gap:.6em;cursor:pointer;border:none;
     font-family:var(--sans);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;
     font-weight:500;padding:17px 34px;border-radius:100px;text-decoration:none;
-    transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s;
+    transition:box-shadow .25s;
   }
   .btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 30px -12px rgba(63,32,131,.7)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(63,32,131,.75)}
+  .btn-primary:hover{box-shadow:0 18px 40px -12px rgba(63,32,131,.75)}
   .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
   .btn-ghost:hover{border-color:var(--plum);color:var(--plum)}
   .price-note{font-size:.85rem;color:var(--ink-soft)}
@@ -162,7 +156,6 @@
     position:absolute;z-index:2;bottom:28px;left:-14px;background:var(--paper);
     border:1px solid var(--line);border-radius:100px;padding:10px 20px;
     display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px -16px rgba(42,27,61,.5);
-    opacity:0;animation:rise 1s .9s forwards cubic-bezier(.2,.7,.2,1);
   }
   .badge .dot{width:9px;height:9px;border-radius:50%;background:var(--grad)}
   .badge span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
@@ -207,10 +200,6 @@
   .sec-head h2 em{font-style:italic}
   .sec-head p{color:var(--ink-soft);font-weight:300;font-size:1.05rem}
 
-  /* reveal */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-
   /* pillars */
   .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.3)}
   .pillar{padding:38px 32px;border-right:1px solid var(--line)}
@@ -222,7 +211,7 @@
   .pillar:nth-child(1) h3{color:var(--teal)}
   .pillar:nth-child(2) h3{color:var(--navy)}
   .pillar:nth-child(3) h3{color:var(--purple)}
-  .pillar p{color:var(--ink-soft);font-weight:300;font-size:.96rem}
+  .pillar p{color:var(--ink-soft);font-size:1rem}
   @media(max-width:760px){.pillars{grid-template-columns:1fr}.pillar{border-right:none;border-bottom:1px solid var(--line)}.pillar:last-child{border-bottom:none}}
 
   /* ingredients grid */
@@ -244,9 +233,9 @@
     display:flex;gap:clamp(12px,2vw,24px);align-items:center;
     background:#fff9ef;border:1px solid rgba(140,97,54,.22);border-radius:20px;
     padding:12px;box-shadow:0 9px 22px -20px rgba(85,51,22,.38);
-    transition:transform .25s,border-color .25s,background .25s;
+    transition:border-color .25s,background .25s;
   }
-  @media(hover:hover){.ing:hover{transform:translateY(-3px);border-color:#ba8d59;background:#fffbf5}}
+  @media(hover:hover){.ing:hover{border-color:#ba8d59;background:#fffbf5}}
   .ing img{
     width:clamp(82px,9vw,112px);height:auto;aspect-ratio:3/4;
     border-radius:12px;flex:0 0 auto;background:#e8cba8;
@@ -282,7 +271,7 @@
     font-size:1.5rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .steps h3{font-family:var(--serif);font-weight:500;font-size:1.2rem;margin-bottom:4px}
-  .steps p{color:var(--ink-soft);font-weight:300;font-size:.95rem}
+  .steps p{color:var(--ink-soft);font-size:1rem}
   .cold-prep{margin-top:10px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.4)}
   .cold-prep h3{font-family:var(--serif);font-weight:500;font-size:1.2rem;line-height:1.2;color:var(--plum)}
   .cold-prep p{margin:6px 0 8px;color:var(--ink-soft);line-height:1.5}
@@ -291,13 +280,13 @@
 
   /* testimonials */
   .t-band{background:linear-gradient(180deg,transparent,rgba(63,32,131,.05) 20%,rgba(63,32,131,.05) 80%,transparent)}
-  .t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .t-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .tcard{
     background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:20px;
     padding:30px 28px;display:flex;flex-direction:column;gap:18px;
   }
   .stars{color:var(--gold);letter-spacing:3px;font-size:.9rem}
-  .tcard blockquote{font-family:var(--serif);font-weight:300;font-size:1.12rem;line-height:1.5;font-style:italic}
+  .tcard blockquote{font-family:var(--serif);font-size:1.12rem;line-height:1.5;font-style:italic}
   .tperson{display:flex;align-items:center;gap:14px;margin-top:auto}
   /* customer photo spot — replace .avatar background-image with a real photo */
   .avatar{
@@ -311,7 +300,7 @@
   }
   .tperson .who b{display:block;font-weight:500;font-size:.95rem}
   .tperson .who span{font-size:.8rem;color:var(--ink-soft)}
-  @media(max-width:820px){.t-grid{grid-template-columns:1fr}}
+  @media(max-width:640px){.t-grid{grid-template-columns:1fr}}
 
   /* retail locations */
   .stockists{margin-top:clamp(48px,7vw,78px);scroll-margin-top:28px}
@@ -357,7 +346,7 @@
   .buy-cta>*{position:relative;z-index:1}
   .buy-cta h2{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin-bottom:16px}
   .buy-cta h2 em{font-style:italic}
-  .buy-cta p{opacity:.9;font-weight:300;max-width:46ch;margin:0 auto 34px}
+  .buy-cta p{opacity:.9;max-width:46ch;margin:0 auto 34px}
 
   /* pricing tiers */
   .tiers{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:6px auto 20px}
@@ -365,7 +354,7 @@
     background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
     border-radius:22px;padding:30px 34px 32px;min-width:230px;
     display:flex;flex-direction:column;align-items:center;gap:6px;
-    backdrop-filter:blur(6px);position:relative;
+    position:relative;
   }
   .tier-feature{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.55)}
   .tier-badge{
@@ -489,7 +478,7 @@
   /* ---------- fixed buy bar ---------- */
   .buybar{
     position:fixed;left:0;right:0;bottom:0;z-index:50;height:var(--bar-h);
-    background:rgba(246,239,226,.9);backdrop-filter:blur(14px);
+    background:#f6efe2;
     border-top:1px solid var(--line);
     box-shadow:0 -12px 30px -20px rgba(42,27,61,.5);
     display:flex;align-items:center;
@@ -533,7 +522,7 @@
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{animation:none!important;transition:none!important}
-    .reveal,.hero .mark,.ritual-line,.hero h1,.hero .lede,.hero-cta,.jar-frame,.badge{opacity:1;transform:none}
+    .jar-frame{opacity:1}
   }
 </style>
 </head>
@@ -592,12 +581,12 @@
 <!-- ingredients -->
 <section class="band" id="ingredients">
   <div class="wrap">
-    <div class="sec-head center reveal">
+    <div class="sec-head center">
       <p class="ingredient-opening">Every jar is a small act of alchemy — ancient adaptogens and modern nourishment, blended to help you feel clear, calm, and quietly energized, whether you’re starting your day or taking a moment to unwind.</p>
       <h2 class="ingredient-title grad-text">Organic Ingredients</h2>
       <p>Harmonized for focus, immunity, energy, calmness, digestion, circulation, and everything in between.</p>
     </div>
-    <div class="ing-grid reveal">
+    <div class="ing-grid">
       <div class="ing"><img src="images/characters/lions-mane.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Lion's Mane</h3><div class="k">Focus · Clarity · Memory</div><p>Supports cognitive function, focus &amp; nerve growth for a sharper, clearer mind.</p></div></div>
       <div class="ing"><img src="images/characters/maitake.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Maitake</h3><div class="k">Immunity · Hormones</div><p>Supports immune health, hormone balance and a healthy metabolism.</p></div></div>
       <div class="ing"><img src="images/characters/turkey-tail.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Turkey Tail</h3><div class="k">Immune · Gut · Defense</div><p>Rich in antioxidants; supports the immune system and gut health.</p></div></div>
@@ -607,11 +596,18 @@
       <div class="ing"><img src="images/characters/reishi.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Reishi</h3><div class="k">Calm · Balance · Restore</div><p>Eases stress, supports restful sleep and promotes overall balance.</p></div></div>
       <div class="ing"><img src="images/characters/ashwagandha.webp?v=2" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Ashwagandha</h3><div class="k">Cortisol · Calm · Adaptogen</div><p>Helps balance cortisol, supports mood, resilience and restful sleep.</p></div></div>
     </div>
-    <div class="ing-split reveal">
+    <div class="ing-split">
       <span class="eyebrow">Organic superfoods &amp; spices</span>
     </div>
-    <div class="ing-grid ing-grid--spices reveal">
-      <div class="ing"><img src="images/characters/raw-cacao.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Raw Cacao</h3><div class="k">Mood · Antioxidant · Heart</div><p>Mood-enhancing and antioxidant-rich, with support for a healthy heart.</p></div></div>
+    <div class="ing-grid ing-grid--spices">
+      <div class="ing" id="raw-cacao">
+        <img src="images/characters/raw-cacao.webp" alt="" width="288" height="384" loading="lazy" decoding="async">
+        <div class="ing-copy">
+          <h3>Raw Cacao</h3>
+          <div class="k">Flavanols · Mitochondria</div>
+          <p>Raw cacao contains epicatechin, a plant flavanol studied for its effects on mitochondria. Mitochondria use fuel from food to make ATP, the molecule that powers your cells.</p>
+        </div>
+      </div>
       <div class="ing"><img src="images/characters/dutch-cacao.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Dutch Processed Cacao</h3><div class="k">Flavor · Antioxidants · Circulation</div><p>Deep, rich chocolate flavor with antioxidant support and a lift for circulation.</p></div></div>
       <div class="ing"><img src="images/characters/ginger.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Ginger</h3><div class="k">Digestion · Anti-inflammatory</div><p>Supports digestion, eases inflammation and soothes nausea.</p></div></div>
       <div class="ing"><img src="images/characters/turmeric.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Turmeric</h3><div class="k">Anti-inflammatory · Antioxidant</div><p>A powerful anti-inflammatory, rich in antioxidants.</p></div></div>
@@ -620,10 +616,10 @@
       <div class="ing"><img src="images/characters/ceylon-cinnamon.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Ceylon Cinnamon</h3><div class="k">Blood sugar · Metabolism</div><p>Helps balance blood sugar, supports metabolism and is gently anti-inflammatory.</p></div></div>
       <div class="ing"><img src="images/characters/clove.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Clove</h3><div class="k">Antimicrobial · Digestion</div><p>Antimicrobial support for digestion, and rich in antioxidants.</p></div></div>
     </div>
-    <div class="pillars reveal">
-      <div class="pillar"><h3>Renew</h3><p>Adaptogens and functional mushrooms help your body meet stress with resilience instead of exhaustion.</p></div>
-      <div class="pillar"><h3>Remember</h3><p>Lion's mane and cacao support focus, clarity and a steady, grounded kind of energy.</p></div>
-      <div class="pillar"><h3>Return</h3><p>A warm, ceremonial cup to come back to yourself — morning ritual or evening wind-down.</p></div>
+    <div class="pillars" id="renew-remember-return">
+      <div class="pillar"><h3>Renew</h3><p>Adaptogens and functional mushrooms help your body meet stress with resilience instead of exhaustion. Nutrients fuel mitochondria, powering your cells.</p></div>
+      <div class="pillar"><h3>Remember</h3><p>Lion's mane and cacao support focus, memory, clarity and a steady, grounded kind of energy.</p></div>
+      <div class="pillar"><h3>Return</h3><p>A warm, ceremonial cup to come back to calm and clarity, whether you’re starting your day or winding down in the evening.</p></div>
     </div>
   </div>
 </section>
@@ -631,8 +627,8 @@
 <!-- preparation instructions -->
 <section class="band" id="ritual">
   <div class="wrap ritual">
-    <div class="ritual-img reveal"><img src="images/jar.jpg" alt="MUUD Elixir jar"></div>
-    <div class="reveal">
+    <div class="ritual-img"><img src="images/jar.jpg" alt="MUUD Elixir jar"></div>
+    <div>
       <div class="sec-head" style="margin-bottom:28px">
         <h2 class="instructions-title grad-text">Instructions <span>for Hot MUUD</span></h2>
         <p>One cup. <em>Every day.</em> At least.</p>
@@ -654,11 +650,11 @@
 <!-- testimonials -->
 <section class="band t-band" id="testimonials">
   <div class="wrap">
-    <div class="sec-head center reveal">
+    <div class="sec-head center">
       <span class="eyebrow">Stories from the cup</span>
       <h2>Loved by <em>early risers &amp; late thinkers.</em></h2>
     </div>
-    <div class="t-grid reveal">
+    <div class="t-grid">
       <div class="tcard">
         <div class="stars">★★★★★</div>
         <blockquote>"My afternoon crash is gone. It's become the calmest part of my whole day."</blockquote>
@@ -666,7 +662,7 @@
       </div>
       <div class="tcard">
         <div class="stars">★★★★★</div>
-        <blockquote>"Tastes like a treat but I actually feel clearer. I'm on my third jar already."</blockquote>
+        <blockquote>"It tastes like a treat, and I feel a quick lift before my evening workout. I still get to bed fairly early and sleep well."</blockquote>
         <div class="tperson"><div class="avatar placeholder">J</div><div class="who"><b>Jordan M.</b><span>Verified buyer</span></div></div>
       </div>
       <div class="tcard">
@@ -674,9 +670,13 @@
         <blockquote>"The evening version of my coffee — grounding, warm and genuinely delicious."</blockquote>
         <div class="tperson"><div class="avatar placeholder">S</div><div class="who"><b>Sofia R.</b><span>Verified buyer</span></div></div>
       </div>
+      <div class="tcard">
+        <blockquote>"I feel noticeably better in my body since I started taking it. My energy levels are improving … and I feel more alert throughout the day. Plus, it’s freaking delicious. I put a scoop of it in my coffee and turn it into a café mocha."</blockquote>
+        <div class="tperson"><div class="avatar placeholder">T</div><div class="who"><b>Tia G.</b></div></div>
+      </div>
     </div>
 
-    <section class="stockists reveal" id="stores" aria-labelledby="stores-title">
+    <section class="stockists" id="stores" aria-labelledby="stores-title">
       <h3 id="stores-title">Find MUUD <em>in Stores</em></h3>
       <ul class="store-grid">
         <li>
@@ -724,7 +724,7 @@
 <!-- buy -->
 <section class="band" id="buy">
   <div class="wrap">
-    <div class="buy-cta reveal">
+    <div class="buy-cta">
       <span class="eyebrow" style="color:rgba(255,255,255,.85)">80g jar · 15 to 30 servings depending on richness</span>
       <h2>Fuel your body.<br><em>Calm your mind.</em></h2>
       <p>Elevate your soul — one cup, every day, for a better you. Handcrafted in small batches in London, Ontario.</p>
@@ -766,10 +766,10 @@
 <!-- about -->
 <section class="band" id="about">
   <div class="wrap">
-    <div class="sec-head center reveal">
+    <div class="sec-head center">
       <h2>About <em>us.</em></h2>
     </div>
-    <div class="founder-panel reveal">
+    <div class="founder-panel">
       <div class="founder-portraits">
         <figure>
           <img src="images/characters/kendal.webp" alt="Crocheted portrait of Kendal" width="540" height="720" loading="lazy" decoding="async">
@@ -791,12 +791,12 @@
 <!-- recipes -->
 <section class="band" id="recipes">
   <div class="wrap">
-    <div class="sec-head center reveal">
+    <div class="sec-head center">
       <h2>MUUD <em>recipes.</em></h2>
       <p>Whisk MUUD Elixir into a warm mug or shake it into a cold glass.</p>
     </div>
     <div class="recipe-grid">
-      <article class="recipe-card reveal">
+      <article class="recipe-card">
         <img src="images/recipes/turmeric-latte.webp" alt="Golden turmeric latte with oat foam, fresh ginger, and cinnamon" width="960" height="640" loading="lazy" decoding="async">
         <div class="recipe-body">
           <h3>Turmeric Oat Latte</h3>
@@ -814,7 +814,7 @@
           </details>
         </div>
       </article>
-      <article class="recipe-card reveal">
+      <article class="recipe-card">
         <img src="images/recipes/frothy-hot-chocolate.webp" alt="Frothy dark hot chocolate with whipped cream and chocolate curls" width="960" height="640" loading="lazy" decoding="async">
         <div class="recipe-body">
           <h3>Frothy Hot Chocolate</h3>
@@ -831,7 +831,7 @@
           </details>
         </div>
       </article>
-      <article class="recipe-card reveal">
+      <article class="recipe-card">
         <img src="images/recipes/chai-tea.webp" alt="Creamy spiced chai in a clear mug beside cardamom pods" width="960" height="640" loading="lazy" decoding="async">
         <div class="recipe-body">
           <h3>Spiced Chai Tea</h3>
@@ -846,7 +846,7 @@
           </details>
         </div>
       </article>
-      <article class="recipe-card reveal">
+      <article class="recipe-card">
         <img src="images/recipes/cafe-mocha.webp" alt="Dark-roast mocha with milk foam in a teal café cup" width="960" height="640" loading="lazy" decoding="async">
         <div class="recipe-body">
           <h3>Home Café Mocha</h3>
@@ -861,7 +861,7 @@
           </details>
         </div>
       </article>
-      <article class="recipe-card reveal">
+      <article class="recipe-card">
         <img src="images/recipes/shaken-milk.webp" alt="Tall glass of chilled, lightly cocoa-coloured milk with fine foam" width="960" height="640" loading="lazy" decoding="async">
         <div class="recipe-body">
           <h3>Cold Shaken MUUD Milk</h3>
@@ -876,7 +876,7 @@
           </details>
         </div>
       </article>
-      <article class="recipe-card reveal">
+      <article class="recipe-card">
         <img src="images/recipes/strawberry-banana-smoothie.webp" alt="Pink strawberry banana smoothie with fresh berries and banana slices" width="960" height="640" loading="lazy" decoding="async">
         <div class="recipe-body">
           <h3>Strawberry Banana Smoothie</h3>
@@ -892,7 +892,7 @@
         </div>
       </article>
     </div>
-    <div class="recipe-favourites reveal" id="founder-favourites">
+    <div class="recipe-favourites" id="founder-favourites">
       <h3>How Kendal and Bettina make their MUUD</h3>
       <div class="favourite-grid">
         <div class="favourite">
@@ -917,11 +917,11 @@
 <!-- contact -->
 <section class="band" id="contact">
   <div class="wrap">
-    <div class="sec-head center reveal">
+    <div class="sec-head center">
       <span class="eyebrow">Contact</span>
       <h2>Say <em>hello.</em></h2>
     </div>
-    <div class="page-copy reveal">
+    <div class="page-copy">
       <p class="contact-email">Email us at <a href="mailto:hello@muudelixir.com">hello@muudelixir.com</a></p>
       <form class="contact-form" action="mailto:hello@muudelixir.com" method="get">
         <input type="hidden" name="subject" value="Hello from the MUUD site">
@@ -965,10 +965,6 @@
 </div>
 
 <script>
-  // scroll reveal
-  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
   // show back-to-top once the hero is off screen
   const toTop=document.querySelector('.to-top');
   new IntersectionObserver(([e])=>toTop.classList.toggle('show',!e.isIntersecting))
