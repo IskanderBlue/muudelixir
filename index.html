@@ -227,11 +227,15 @@
 
   /* ingredients grid */
   #ingredients{
+    padding-top:clamp(40px,6vw,80px);
     background:
       radial-gradient(ellipse at 8% 20%,rgba(216,176,108,.14),transparent 42%),
       radial-gradient(ellipse at 95% 38%,rgba(123,140,84,.12),transparent 40%),
       linear-gradient(180deg,transparent,#f3e7d3 16%,#f6ebd9 84%,transparent);
   }
+  #ingredients .ingredient-opening{margin-bottom:clamp(24px,4vw,38px)}
+  #ingredients .ingredient-title{margin:0 0 12px;color:var(--plum);font-weight:700}
+  #ingredients .pillars{margin-top:clamp(28px,5vw,56px)}
   .ing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   .ing-grid--spices{--ingredient-accent:#805038}
   .ing{
@@ -467,12 +471,19 @@
   .bb-info{min-width:0}
   .bb-logo{height:40px;width:auto;display:block;margin-bottom:2px}
   .bb-info span{font-size:.78rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-  .bb-right{display:flex;align-items:center;gap:12px;flex:0 0 auto}
-  .bb-buy{padding:14px 26px;white-space:nowrap}
+  .bb-right{display:flex;align-items:stretch;gap:12px;flex:0 0 auto}
+  .bb-buy{flex-direction:column;justify-content:center;gap:3px;min-height:48px;padding:8px 26px;line-height:1.2;white-space:nowrap}
+  .bb-discount{color:#ffdfa0;font-size:.69rem;font-weight:700;letter-spacing:.12em}
   @media(max-width:640px){
     .bb-info span{display:none}
-    .bb-buy{padding:12px 16px;font-size:.72rem}
-    .buybar .wrap{padding:0 12px}
+    .bb-buy{min-height:46px;padding:8px 16px;font-size:.72rem}
+    .buybar .wrap{padding:0 12px;gap:12px}
+  }
+  @media(max-width:420px){
+    .buybar .wrap{gap:8px}
+    .bb-info{display:none}
+    .bb-right{gap:8px}
+    .bb-buy{padding-inline:10px;letter-spacing:.08em}
   }
 
   /* ---------- back to top ---------- */
@@ -543,33 +554,18 @@
 
 <div class="marquee">
   <div class="marquee-track">
-    <span>All organic</span><span>7 functional mushrooms</span><span>+ ashwagandha</span><span>Raw cacao richness</span><span>No fillers · no gums</span><span>All organic</span><span>7 functional mushrooms</span><span>+ ashwagandha</span><span>Raw cacao richness</span><span>No fillers · no gums</span>
+    <span>All organic</span><span>7 functional mushrooms</span><span>Ashwagandha</span><span>Raw cacao</span><span>No fillers</span>
+    <span>All organic</span><span>7 functional mushrooms</span><span>Ashwagandha</span><span>Raw cacao</span><span>No fillers</span>
   </div>
 </div>
 
-<!-- pillars -->
-<section class="band">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Elixir for body, mind &amp; soul</span>
-      <h2>A daily ritual, <em>distilled.</em></h2>
-      <p>Every jar is a small act of alchemy — ancient adaptogens and modern nourishment, blended to help you feel clear, calm and quietly energised.</p>
-    </div>
-    <div class="pillars reveal">
-      <div class="pillar"><h3>Renew</h3><p>Adaptogens and functional mushrooms help your body meet stress with resilience instead of exhaustion.</p></div>
-      <div class="pillar"><h3>Remember</h3><p>Lion's mane and cacao support focus, clarity and a steady, grounded kind of energy.</p></div>
-      <div class="pillar"><h3>Return</h3><p>A warm, ceremonial cup to come back to yourself — morning ritual or evening wind-down.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ingredients -->
-<section class="band" id="ingredients" style="padding-top:20px">
+<section class="band" id="ingredients">
   <div class="wrap">
     <div class="sec-head center reveal">
-      <span class="eyebrow">Powered by 7 functional mushrooms + ashwagandha</span>
-      <h2>Seven mushrooms, <em>one ritual.</em></h2>
-      <p>Each one earns its place. Together they cover focus, immunity, energy, calm and everything in between.</p>
+      <p class="ingredient-opening">Every jar is a small act of alchemy — ancient adaptogens and modern nourishment, blended to help you feel clear, calm, and quietly energized, whether you’re starting your day or taking a moment to unwind.</p>
+      <h2 class="ingredient-title">Organic Ingredients</h2>
+      <p>Harmonized for focus, immunity, energy, calmness, digestion, circulation, and everything in between.</p>
     </div>
     <div class="ing-grid reveal">
       <div class="ing"><img src="images/characters/lions-mane.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Lion's Mane</h3><div class="k">Focus · Clarity · Memory</div><p>Supports cognitive function, focus &amp; nerve growth for a sharper, clearer mind.</p></div></div>
@@ -593,6 +589,11 @@
       <div class="ing"><img src="images/characters/cayenne.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Cayenne Pepper</h3><div class="k">Circulation · Metabolism · Heat</div><p>Boosts circulation, ignites metabolism and brings a natural heat.</p></div></div>
       <div class="ing"><img src="images/characters/ceylon-cinnamon.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Ceylon Cinnamon</h3><div class="k">Blood sugar · Metabolism</div><p>Helps balance blood sugar, supports metabolism and is gently anti-inflammatory.</p></div></div>
       <div class="ing"><img src="images/characters/clove.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Clove</h3><div class="k">Antimicrobial · Digestion</div><p>Antimicrobial support for digestion, and rich in antioxidants.</p></div></div>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar"><h3>Renew</h3><p>Adaptogens and functional mushrooms help your body meet stress with resilience instead of exhaustion.</p></div>
+      <div class="pillar"><h3>Remember</h3><p>Lion's mane and cacao support focus, clarity and a steady, grounded kind of energy.</p></div>
+      <div class="pillar"><h3>Return</h3><p>A warm, ceremonial cup to come back to yourself — morning ritual or evening wind-down.</p></div>
     </div>
   </div>
 </section>
@@ -886,7 +887,10 @@
     <div class="bb-right">
       <!-- direct to PayPal checkout (new tab) -->
       <a href="https://www.paypal.com/ncp/payment/LU3HG5AQLKKJC" target="_blank" rel="noopener" class="btn btn-primary bb-buy">1&nbsp;jar · $22.23</a>
-      <a href="https://www.paypal.com/ncp/payment/H3QYSLKAVYKU2" target="_blank" rel="noopener" class="btn btn-primary bb-buy">3-pack · $60.02</a>
+      <a href="https://www.paypal.com/ncp/payment/H3QYSLKAVYKU2" target="_blank" rel="noopener" class="btn btn-primary bb-buy">
+        <span>3-pack · $60.02</span>
+        <span class="bb-discount">10% off</span>
+      </a>
     </div>
   </div>
 </div>
