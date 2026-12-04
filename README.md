@@ -33,5 +33,5 @@ These are standalone PayPal **hosted-button POST forms** in the buy section (`#b
 ## Editing content
 
 - **Testimonials:** `#testimonials` section. Each `.tcard` has a quote + name. To use a real customer photo instead of the monogram, set a background image on the `.avatar` (or replace it with an `<img>`) and remove the `placeholder` class.
-- **Customer photos:** the `.gallery` row has drop-in `.shot` spots — put an `<img src="images/yourphoto.jpg">` inside any `.shot` to replace a placeholder.
+- **Retail locations:** update the linked store cards in `#stores`. Store logos live in `images/stockists`.
 - **Images:** live in `/images`. `jar.jpg` is the product; `infographic.jpg` is the full label breakdown.
