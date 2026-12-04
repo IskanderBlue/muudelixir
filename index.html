@@ -388,6 +388,53 @@
     .founder-portraits{width:min(100%,390px);margin-inline:auto}
     .founder-copy{text-align:center}
   }
+  .recipe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+  .recipe-card{
+    background:#fff9ef;border:1px solid rgba(140,97,54,.22);border-radius:20px;
+    box-shadow:0 12px 24px -20px rgba(85,51,22,.42);
+  }
+  .recipe-card img{width:100%;height:auto;aspect-ratio:3/2;border-radius:19px 19px 0 0;background:#e8cba8}
+  .recipe-body{padding:20px 22px 14px}
+  .recipe-body h3{font-family:var(--serif);font-size:1.45rem;line-height:1.15;font-weight:500;margin-bottom:8px}
+  .recipe-body p{color:var(--ink-soft)}
+  .recipe-intro{line-height:1.45;min-height:2.9em}
+  .recipe-details{border-top:1px solid rgba(140,97,54,.22);margin-top:16px}
+  .recipe-details summary{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    min-height:44px;cursor:pointer;color:var(--plum);font-weight:600;list-style:none;
+  }
+  .recipe-details summary::-webkit-details-marker{display:none}
+  .recipe-details summary::after{
+    content:"";width:13px;height:13px;flex:none;
+    background:linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat,
+      linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat;
+  }
+  .recipe-details[open] summary::after{background-size:100% 1px,0 0}
+  .recipe-details summary:focus-visible{outline:2px solid var(--plum);outline-offset:3px;border-radius:4px}
+  .recipe-instructions{padding:4px 0 12px}
+  .recipe-instructions h4{margin:12px 0 4px;font-size:1rem;font-weight:600}
+  .recipe-instructions p + p{margin-top:10px}
+  .recipe-instructions a{color:var(--plum);text-underline-offset:3px}
+  .recipe-instructions .recipe-source{margin-top:12px;font-size:.88rem}
+  .recipe-favourites{margin-top:52px}
+  .recipe-favourites h3{
+    font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);font-weight:400;
+    text-align:center;margin-bottom:18px;
+  }
+  .favourite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .favourite{
+    display:flex;align-items:center;gap:16px;padding:14px;
+    border:1px solid rgba(140,97,54,.22);border-radius:16px;background:#f8ecd8;
+  }
+  .favourite img{width:64px;height:auto;aspect-ratio:3/4;flex:none;border-radius:32px 32px 8px 8px;background:#e8cba8}
+  .favourite h4{font-family:var(--serif);font-size:1.2rem;font-weight:500;margin-bottom:4px}
+  .favourite p{color:var(--ink-soft);line-height:1.5}
+  @media(max-width:1000px){.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){
+    .recipe-grid,.favourite-grid{grid-template-columns:1fr;gap:18px}
+    .recipe-intro{min-height:0}
+    .recipe-favourites{margin-top:36px}
+  }
   .contact-email{margin:0 0 36px;font-size:1.05rem}
   .contact-email a{color:var(--plum);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(83,52,141,.35)}
   .contact-email a:hover{border-bottom-color:var(--plum)}
@@ -608,14 +655,14 @@
 <section class="band" id="buy">
   <div class="wrap">
     <div class="buy-cta reveal">
-      <span class="eyebrow" style="color:rgba(255,255,255,.85)">80g jar · ~30 servings</span>
+      <span class="eyebrow" style="color:rgba(255,255,255,.85)">80g jar · 15 to 30 servings depending on richness</span>
       <h2>Fuel your body.<br><em>Calm your mind.</em></h2>
       <p>Elevate your soul — one cup, every day, for a better you. Handcrafted in small batches in London, Ontario.</p>
       <div class="tiers">
         <div class="tier">
           <span class="tier-name">Single jar</span>
           <span class="tier-price">$22.23</span>
-          <span class="tier-note">80g · ~30 servings · + shipping</span>
+          <span class="tier-note">80g · 15 to 30 servings depending on richness · + shipping</span>
           <!-- PayPal hosted button — SINGLE ($22.23 + $21.46 flat shipping incl. HST). To move to Shopify later, replace this form with the Shopify link. -->
           <div class="paypal-btn">
             <form action="https://www.paypal.com/ncp/payment/LU3HG5AQLKKJC" method="post" target="_blank" style="display:inline-grid;justify-items:center;align-content:start;gap:0.5rem;">
@@ -675,8 +722,124 @@
 <section class="band" id="recipes">
   <div class="wrap">
     <div class="sec-head center reveal">
-      <span class="eyebrow">Recipes</span>
-      <h2>Recipes <em>coming soon.</em></h2>
+      <h2>MUUD <em>recipes.</em></h2>
+      <p>Whisk MUUD Elixir into a warm mug or shake it into a cold glass.</p>
+    </div>
+    <div class="recipe-grid">
+      <article class="recipe-card reveal">
+        <img src="images/recipes/turmeric-latte.webp" alt="Golden turmeric latte with oat foam, fresh ginger, and cinnamon" width="960" height="640" loading="lazy" decoding="async">
+        <div class="recipe-body">
+          <h3>Turmeric Oat Latte</h3>
+          <p class="recipe-intro">Fresh turmeric and ginger with a cap of oat-milk foam.</p>
+          <details class="recipe-details">
+            <summary aria-label="View recipe for Turmeric Oat Latte">View recipe</summary>
+            <div class="recipe-instructions">
+              <h4>Make the spice base</h4>
+              <p>Add 8 cups water, a sliced thumb-size piece each of fresh ginger and turmeric, 8 to 10 black peppercorns, 4 whole cloves, 2 cinnamon sticks, and 5 lightly crushed green cardamom pods to a pressure cooker. Keep the batch below your cooker’s pressure-cooking fill line.</p>
+              <p>Cook on high pressure for 10 minutes. Let the pressure release naturally, then strain.</p>
+              <h4>For one mug</h4>
+              <p>Whisk 1 teaspoon MUUD Elixir into ¾ cup of the hot spice base. Warm and froth ½ cup oat milk, pour it over the base, and sweeten to taste with honey or maple syrup.</p>
+              <p class="recipe-source">For fill limits and pressure release, see the <a href="https://instantpot.com/pages/frequently-asked-questions" target="_blank" rel="noopener">Instant Pot pressure-cooking guide</a>.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card reveal">
+        <img src="images/recipes/frothy-hot-chocolate.webp" alt="Frothy dark hot chocolate with whipped cream and chocolate curls" width="960" height="640" loading="lazy" decoding="async">
+        <div class="recipe-body">
+          <h3>Frothy Hot Chocolate</h3>
+          <p class="recipe-intro">Melted dark chocolate, a little maple, and a fluffy cocoa foam.</p>
+          <details class="recipe-details">
+            <summary aria-label="View recipe for Frothy Hot Chocolate">View recipe</summary>
+            <div class="recipe-instructions">
+              <h4>For one mug</h4>
+              <p>Use 1 cup of whole milk, 35 g of finely chopped dark chocolate, 1 to 2 teaspoons of maple syrup, and 1 teaspoon of MUUD Elixir. Whipped cream and chocolate shavings are optional toppings.</p>
+              <h4>Method</h4>
+              <p>Heat the milk in a small saucepan until it steams. Turn the heat to low and whisk in the dark chocolate and maple syrup until smooth.</p>
+              <p>Take the pan off the heat and whisk in the MUUD Elixir. Froth with a handheld frother or whisk briskly until foamy, then pour into a mug. Top with whipped cream and chocolate shavings if you like.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card reveal">
+        <img src="images/recipes/chai-tea.webp" alt="Creamy spiced chai in a clear mug beside cardamom pods" width="960" height="640" loading="lazy" decoding="async">
+        <div class="recipe-body">
+          <h3>Spiced Chai Tea</h3>
+          <p class="recipe-intro">Strong black chai softened with warm milk and a hint of cacao.</p>
+          <details class="recipe-details">
+            <summary aria-label="View recipe for Spiced Chai Tea">View recipe</summary>
+            <div class="recipe-instructions">
+              <h4>For one mug</h4>
+              <p>Steep 1 black chai tea bag in ½ cup freshly boiled water for 4 to 5 minutes. Remove the bag and whisk in 1 teaspoon MUUD Elixir.</p>
+              <p>Top with ½ cup warm, frothed milk or oat milk. Add maple syrup to taste and a pinch of cinnamon if you like.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card reveal">
+        <img src="images/recipes/cafe-mocha.webp" alt="Dark-roast mocha with milk foam in a teal café cup" width="960" height="640" loading="lazy" decoding="async">
+        <div class="recipe-body">
+          <h3>Home Café Mocha</h3>
+          <p class="recipe-intro">A simple dark-roast mocha with an optional extra spoonful of cacao.</p>
+          <details class="recipe-details">
+            <summary aria-label="View recipe for Home Café Mocha">View recipe</summary>
+            <div class="recipe-instructions">
+              <h4>For one mug</h4>
+              <p>Whisk 1 teaspoon of MUUD Elixir into 1 cup of hot, strongly brewed dark-roast coffee.</p>
+              <p>For an even chocolatier mocha, whisk in 1 teaspoon of unsweetened cacao. You can also sweeten it with maple syrup or top it with ½ cup of frothed warm milk or oat milk.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card reveal">
+        <img src="images/recipes/shaken-milk.webp" alt="Tall glass of chilled, lightly cocoa-coloured milk with fine foam" width="960" height="640" loading="lazy" decoding="async">
+        <div class="recipe-body">
+          <h3>Cold Shaken MUUD Milk</h3>
+          <p class="recipe-intro">A cold glass of your favourite milk with a little cacao and spice.</p>
+          <details class="recipe-details">
+            <summary aria-label="View recipe for Cold Shaken MUUD Milk">View recipe</summary>
+            <div class="recipe-instructions">
+              <h4>For one glass</h4>
+              <p>Combine 1 cup cold milk or oat milk and 1 teaspoon MUUD Elixir in a jar or shaker. Seal it and shake well until the milk is evenly mixed and lightly foamy.</p>
+              <p>Pour into a chilled glass. For a sweeter sip, shake in a little maple syrup.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="recipe-card reveal">
+        <img src="images/recipes/strawberry-banana-smoothie.webp" alt="Pink strawberry banana smoothie with fresh berries and banana slices" width="960" height="640" loading="lazy" decoding="async">
+        <div class="recipe-body">
+          <h3>Strawberry Banana Smoothie</h3>
+          <p class="recipe-intro">Creamy banana, bright strawberries, and a spoonful of MUUD.</p>
+          <details class="recipe-details">
+            <summary aria-label="View recipe for Strawberry Banana Smoothie">View recipe</summary>
+            <div class="recipe-instructions">
+              <h4>For one glass</h4>
+              <p>Blend 1 ripe banana, ¾ cup frozen strawberries, ¾ cup cold milk or oat milk, and 1 teaspoon MUUD Elixir until smooth.</p>
+              <p>Add a splash more milk if you prefer it thinner, then pour and serve cold.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+    <div class="recipe-favourites reveal" id="founder-favourites">
+      <h3>How Kendal and Bettina make their MUUD</h3>
+      <div class="favourite-grid">
+        <div class="favourite">
+          <img src="images/characters/kendal.webp" alt="" width="540" height="720" loading="lazy" decoding="async">
+          <div>
+            <h4>Kendal’s favourite</h4>
+            <p>Froth 1 tablespoon of MUUD Elixir with vanilla oat creamer, then top up your mug with hot water.</p>
+          </div>
+        </div>
+        <div class="favourite">
+          <img src="images/characters/bettina.webp" alt="" width="540" height="720" loading="lazy" decoding="async">
+          <div>
+            <h4>Bettina’s favourite</h4>
+            <p>Froth 1 heaping teaspoon of MUUD Elixir with hot water, a little MCT oil, and a splash of milk.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
