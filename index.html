@@ -388,7 +388,7 @@
   /* about / recipes / contact */
   .page-copy{max-width:560px;margin:0 auto;text-align:center}
   .founder-panel{
-    max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
     align-items:center;gap:clamp(22px,4vw,56px);padding:clamp(18px,4.8vw,55px);
     border:1px solid rgba(143,93,34,.27);border-radius:26px;
     background:
@@ -396,18 +396,17 @@
       radial-gradient(ellipse at 100% 100%,rgba(133,145,82,.19),transparent 65%),
       #f8ecd8;
   }
-  .founder-portraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,20px)}
-  .founder-portraits figure{
-    min-width:0;padding:6px;background:#fff9ef;border-radius:100px 100px 14px 14px;
+  .founder-scene{
+    min-width:0;padding:7px;background:#fff9ef;border-radius:19px;
     border:1px solid rgba(143,93,34,.20);box-shadow:0 12px 24px -18px rgba(96,57,26,.5);
   }
-  .founder-portraits img{width:100%;height:auto;aspect-ratio:3/4;border-radius:100px 100px 9px 9px;background:#e8cba8}
-  .founder-portraits figcaption{padding:8px 0 5px;text-align:center;font-family:var(--serif);font-size:1.18rem}
+  .founder-scene img{width:100%;height:auto;aspect-ratio:4/3;border-radius:12px;background:#e8cba8}
+  .founder-scene figcaption{padding:10px 0 5px;text-align:center;font-family:var(--serif);font-size:1.18rem}
   .founder-copy{max-width:58ch;margin-inline:auto;color:var(--ink-soft);font-size:1.08rem}
   .founder-copy p + p{margin-top:16px}
   @media(max-width:760px){
     .founder-panel{grid-template-columns:1fr}
-    .founder-portraits{width:min(100%,390px);margin-inline:auto}
+    .founder-scene{width:min(100%,520px);margin-inline:auto}
   }
   #recipes h2 .grad-text{padding-block:.1em}
   .recipe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
@@ -770,16 +769,10 @@
       <h2>About <em>us.</em></h2>
     </div>
     <div class="founder-panel">
-      <div class="founder-portraits">
-        <figure>
-          <img src="images/characters/kendal.webp" alt="Crocheted portrait of Kendal" width="540" height="720" loading="lazy" decoding="async">
-          <figcaption>Kendal</figcaption>
-        </figure>
-        <figure>
-          <img src="images/characters/bettina.webp" alt="Crocheted portrait of Bettina" width="540" height="720" loading="lazy" decoding="async">
-          <figcaption>Bettina</figcaption>
-        </figure>
-      </div>
+      <figure class="founder-scene">
+        <img src="images/characters/founders-on-the-hill.webp" alt="Crocheted Kendal and Bettina share a warm drink on a sunny hillside with Lion’s Mane, Turkey Tail, and Reishi." width="1120" height="840" loading="lazy" decoding="async">
+        <figcaption>Kendal and Bettina</figcaption>
+      </figure>
       <div class="founder-copy">
         <p>We’re Kendal and Bettina, two moms from London, Ontario. Four years ago, we were both in car accidents. We were dealing with soft-tissue injuries, inflammation, and concussions. Brain fog and fatigue made everyday life harder, and we had a lot of healing to do, physically and mentally.</p>
         <p>There were still meals to make, kids’ activities to get to, and nights spent helping with homework, folding laundry, or washing dishes. We wanted a morning cup that would help us feel awake, focused, and clear right away, with steady energy for the rest of the day. We both knew the coffee jitters, the crash, and the reach for a second cup.</p>
