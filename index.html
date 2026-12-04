@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Jost:wght@300;400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f6efe2;
+    --paper:#faf1e2;
     --paper-2:#efe5d3;
     --ink:#2a1b3d;
     --ink-soft:#5a4a63;
@@ -22,7 +22,6 @@
     --gold-soft:#d8b775;
     --line:rgba(42,27,61,.14);
     --grad:linear-gradient(102deg,#1a8a85 0%,#0a2868 42%,#3f2083 78%,#2d1458 100%);
-    --grad-soft:linear-gradient(102deg,rgba(26,138,133,.14),rgba(63,32,131,.14));
     --serif:"Fraunces",Georgia,serif;
     --sans:"Jost",system-ui,sans-serif;
     --logo-sans:"Montserrat",var(--sans);
@@ -44,8 +43,8 @@
   body::before{
     content:"";position:fixed;inset:0;z-index:-2;
     background:
-      radial-gradient(120% 80% at 15% -10%, rgba(26,138,133,.10), transparent 55%),
-      radial-gradient(120% 80% at 100% 0%, rgba(63,32,131,.10), transparent 55%),
+      radial-gradient(120% 80% at 12% -10%, rgba(226,174,85,.20), transparent 55%),
+      radial-gradient(95% 70% at 100% 6%, rgba(115,126,69,.14), transparent 55%),
       var(--paper);
   }
   body::after{
@@ -87,7 +86,7 @@
     .nav-links{
       display:none;position:absolute;top:calc(100% + 10px);right:0;
       flex-direction:column;align-items:flex-end;gap:18px;
-      background:rgba(246,239,226,.96);border:1px solid var(--line);
+      background:var(--paper);border:1px solid var(--line);
       border-radius:16px;padding:22px 26px;box-shadow:0 18px 40px -20px rgba(42,27,61,.45);
     }
     .nav-check:checked ~ .nav-links{display:flex}
@@ -101,10 +100,10 @@
   }
   .hero-copy{max-width:560px}
   .hero .mark{
-    display:inline-flex;margin-bottom:18px;
+    display:inline-flex;width:min(100%,282px);margin-bottom:18px;
     opacity:0;animation:rise .9s .1s forwards cubic-bezier(.2,.7,.2,1);
   }
-  .hero .mark img{height:auto;width:min(100%,307px);display:block}
+  .hero .mark img{height:auto;width:100%;display:block}
   .ritual-line{
     display:flex;gap:16px;align-items:center;margin-bottom:22px;
     opacity:0;animation:rise .9s .25s forwards cubic-bezier(.2,.7,.2,1);
@@ -115,12 +114,12 @@
   .ritual-line b{width:6px;height:6px;border-radius:50%;background:var(--gold)}
   h1{
     font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,6vw,4.4rem);
-    line-height:1.02;letter-spacing:-.01em;margin-bottom:24px;
+    line-height:1.02;letter-spacing:-.01em;margin-bottom:24px;color:#1c1f6e;
     opacity:0;animation:rise 1s .35s forwards cubic-bezier(.2,.7,.2,1);
   }
   h1 em{font-style:italic;font-weight:400}
   .lede{
-    font-size:1.18rem;color:var(--ink-soft);max-width:44ch;margin-bottom:34px;font-weight:300;
+    font-size:1.18rem;color:var(--ink-soft);max-width:49ch;margin-bottom:26px;font-weight:300;line-height:1.52;
     opacity:0;animation:rise 1s .5s forwards cubic-bezier(.2,.7,.2,1);
   }
   .hero-cta{
@@ -141,9 +140,15 @@
   .price-note s{opacity:.55;margin-right:6px}
 
   .hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+  .hero-visual::before{
+    content:"";position:absolute;inset:-12px 0;margin:auto;width:min(94%,448px);
+    border:1px solid rgba(157,106,40,.32);border-radius:240px 240px 34px 34px;
+    pointer-events:none;
+  }
   .halo{
     position:absolute;width:78%;aspect-ratio:1;border-radius:50%;
-    background:var(--grad);filter:blur(60px);opacity:.28;z-index:0;
+    background:radial-gradient(circle at 45% 35%,#efb752,#c18951 70%,#818953);
+    filter:blur(56px);opacity:.28;z-index:0;
     animation:breathe 7s ease-in-out infinite;
   }
   .jar-frame{
@@ -167,6 +172,15 @@
     .ritual-line,.hero-cta{justify-content:center}
     .jar-frame{max-width:320px;margin:0 auto}
     .badge{left:0}
+    .hero-visual{width:min(100%,400px);margin-inline:auto}
+  }
+  @media(max-width:600px){
+    .hero .mark{width:min(100%,208px);margin-bottom:12px}
+    .ritual-line{margin-bottom:14px}
+    .hero h1{font-size:clamp(2rem,10.5vw,2.6rem);margin-bottom:18px}
+    .hero .lede{font-size:1.06rem;margin-bottom:20px}
+    .hero-cta{gap:10px}
+    .hero-cta .btn{padding-inline:22px}
   }
 
   /* ---------- marquee ---------- */
@@ -212,29 +226,38 @@
   @media(max-width:760px){.pillars{grid-template-columns:1fr}.pillar{border-right:none;border-bottom:1px solid var(--line)}.pillar:last-child{border-bottom:none}}
 
   /* ingredients grid */
+  #ingredients{
+    background:
+      radial-gradient(ellipse at 8% 20%,rgba(216,176,108,.14),transparent 42%),
+      radial-gradient(ellipse at 95% 38%,rgba(123,140,84,.12),transparent 40%),
+      linear-gradient(180deg,transparent,#f3e7d3 16%,#f6ebd9 84%,transparent);
+  }
   .ing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .ing-grid--spices{--ingredient-accent:#805038}
   .ing{
-    display:flex;gap:16px;align-items:flex-start;
-    background:rgba(255,255,255,.4);border:1px solid var(--line);border-radius:16px;
-    padding:20px 22px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s,background .35s;
+    display:flex;gap:clamp(12px,2vw,24px);align-items:center;
+    background:#fff9ef;border:1px solid rgba(140,97,54,.22);border-radius:20px;
+    padding:12px;box-shadow:0 9px 22px -20px rgba(85,51,22,.38);
+    transition:transform .25s,border-color .25s,background .25s;
   }
-  .ing::before{content:"";position:absolute;inset:0;background:var(--grad-soft);opacity:0;transition:opacity .35s}
-  .ing:hover{transform:translateY(-5px);border-color:transparent;background:rgba(255,255,255,.7)}
-  .ing:hover::before{opacity:1}
-  .ing>*{position:relative;z-index:1}
+  @media(hover:hover){.ing:hover{transform:translateY(-3px);border-color:#ba8d59;background:#fffbf5}}
   .ing img{
-    width:64px;height:64px;object-fit:cover;border-radius:12px;flex:0 0 auto;
-    border:1px solid var(--line);background:rgba(255,255,255,.5);
+    width:clamp(82px,9vw,112px);height:auto;aspect-ratio:3/4;
+    border-radius:12px;flex:0 0 auto;background:#e8cba8;
   }
-  .ing-copy{min-width:0}
-  .ing h3{font-family:var(--serif);font-weight:500;font-size:1.22rem;line-height:1.2;margin-bottom:4px}
+  .ing-copy{min-width:0;padding:4px 6px 4px 0}
+  .ing h3{font-family:var(--serif);font-weight:500;font-size:1.27rem;line-height:1.2;margin-bottom:4px}
   .ing .k{
-    font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);
+    font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ingredient-accent,#435a34);
     font-weight:600;margin-bottom:6px;line-height:1.35;
   }
-  .ing p{color:var(--ink-soft);font-weight:300;font-size:.9rem;line-height:1.5}
-  @media(max-width:640px){.ing-grid{grid-template-columns:1fr}}
-  .ing-split{margin:48px 0 20px;text-align:center}
+  .ing p{color:var(--ink-soft);font-size:1rem;line-height:1.48}
+  @media(max-width:700px){
+    .ing-grid{grid-template-columns:1fr;gap:12px}
+    .ing img{width:clamp(70px,22vw,92px)}
+  }
+  .ing-split{display:flex;align-items:center;gap:16px;margin:48px 0 20px;text-align:center}
+  .ing-split::before,.ing-split::after{content:"";flex:1;border-top:1px dashed rgba(143,93,34,.4)}
 
   /* ritual */
   .ritual{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
@@ -302,8 +325,6 @@
   .buy-cta h2{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin-bottom:16px}
   .buy-cta h2 em{font-style:italic}
   .buy-cta p{opacity:.9;font-weight:300;max-width:46ch;margin:0 auto 34px}
-  .btn-light{background:var(--paper);color:var(--plum)}
-  .btn-light:hover{transform:translateY(-2px)}
 
   /* pricing tiers */
   .tiers{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:6px auto 20px}
@@ -344,7 +365,29 @@
 
   /* about / recipes / contact */
   .page-copy{max-width:560px;margin:0 auto;text-align:center}
-  .page-copy .lede-copy{color:var(--ink-soft);font-weight:300;font-size:1.15rem}
+  .founder-panel{
+    max-width:960px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;
+    align-items:center;gap:clamp(22px,4vw,56px);padding:clamp(18px,4.8vw,55px);
+    border:1px solid rgba(143,93,34,.27);border-radius:26px;
+    background:
+      radial-gradient(ellipse at 8% 0%,rgba(236,189,117,.32),transparent 68%),
+      radial-gradient(ellipse at 100% 100%,rgba(133,145,82,.19),transparent 65%),
+      #f8ecd8;
+  }
+  .founder-portraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,20px)}
+  .founder-portraits figure{
+    min-width:0;padding:6px;background:#fff9ef;border-radius:100px 100px 14px 14px;
+    border:1px solid rgba(143,93,34,.20);box-shadow:0 12px 24px -18px rgba(96,57,26,.5);
+  }
+  .founder-portraits img{width:100%;height:auto;aspect-ratio:3/4;border-radius:100px 100px 9px 9px;background:#e8cba8}
+  .founder-portraits figcaption{padding:8px 0 5px;text-align:center;font-family:var(--serif);font-size:1.18rem}
+  .founder-copy{color:var(--ink-soft);font-size:1.15rem}
+  .founder-placeholder{margin-top:18px;padding-top:18px;border-top:1px dashed rgba(143,93,34,.45);font-size:1rem;font-style:italic}
+  @media(max-width:700px){
+    .founder-panel{grid-template-columns:1fr}
+    .founder-portraits{width:min(100%,390px);margin-inline:auto}
+    .founder-copy{text-align:center}
+  }
   .contact-email{margin:0 0 36px;font-size:1.05rem}
   .contact-email a{color:var(--plum);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(83,52,141,.35)}
   .contact-email a:hover{border-bottom-color:var(--plum)}
@@ -379,7 +422,6 @@
   .bb-info span{font-size:.78rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
   .bb-right{display:flex;align-items:center;gap:12px;flex:0 0 auto}
   .bb-buy{padding:14px 26px;white-space:nowrap}
-  .bb-buy-alt{border:1px solid var(--line)}
   @media(max-width:640px){
     .bb-info span{display:none}
     .bb-buy{padding:12px 16px;font-size:.72rem}
@@ -404,7 +446,7 @@
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
+    .reveal,.hero .mark,.ritual-line,.hero h1,.hero .lede,.hero-cta,.jar-frame,.badge{opacity:1;transform:none}
   }
 </style>
 </head>
@@ -483,27 +525,27 @@
       <p>Each one earns its place. Together they cover focus, immunity, energy, calm and everything in between.</p>
     </div>
     <div class="ing-grid reveal">
-      <div class="ing"><img src="images/ingredients/lions-mane.jpg" alt=""><div class="ing-copy"><h3>Lion's Mane</h3><div class="k">Focus · Clarity · Memory</div><p>Supports cognitive function, focus &amp; nerve growth for a sharper, clearer mind.</p></div></div>
-      <div class="ing"><img src="images/ingredients/maitake.jpg" alt=""><div class="ing-copy"><h3>Maitake</h3><div class="k">Immunity · Hormones</div><p>Supports immune health, hormone balance and a healthy metabolism.</p></div></div>
-      <div class="ing"><img src="images/ingredients/turkey-tail.jpg" alt=""><div class="ing-copy"><h3>Turkey Tail</h3><div class="k">Immune · Gut · Defense</div><p>Rich in antioxidants; supports the immune system and gut health.</p></div></div>
-      <div class="ing"><img src="images/ingredients/shiitake.jpg" alt=""><div class="ing-copy"><h3>Shiitake</h3><div class="k">Heart · Immunity</div><p>Supports heart health, immune function and healthy, graceful aging.</p></div></div>
-      <div class="ing"><img src="images/ingredients/cordyceps.jpg" alt=""><div class="ing-copy"><h3>Cordyceps</h3><div class="k">Energy · Stamina</div><p>Boosts energy, vitality and endurance while fighting fatigue naturally.</p></div></div>
-      <div class="ing"><img src="images/ingredients/chaga.jpg" alt=""><div class="ing-copy"><h3>Chaga</h3><div class="k">Antioxidant · Detox</div><p>Supports cellular health, detox and a balanced inflammation response.</p></div></div>
-      <div class="ing"><img src="images/ingredients/reishi.jpg" alt=""><div class="ing-copy"><h3>Reishi</h3><div class="k">Calm · Balance · Restore</div><p>Eases stress, supports restful sleep and promotes overall balance.</p></div></div>
-      <div class="ing"><img src="images/ingredients/ashwagandha.jpg" alt=""><div class="ing-copy"><h3>Ashwagandha</h3><div class="k">Cortisol · Calm · Adaptogen</div><p>Helps balance cortisol, supports mood, resilience and restful sleep.</p></div></div>
+      <div class="ing"><img src="images/characters/lions-mane.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Lion's Mane</h3><div class="k">Focus · Clarity · Memory</div><p>Supports cognitive function, focus &amp; nerve growth for a sharper, clearer mind.</p></div></div>
+      <div class="ing"><img src="images/characters/maitake.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Maitake</h3><div class="k">Immunity · Hormones</div><p>Supports immune health, hormone balance and a healthy metabolism.</p></div></div>
+      <div class="ing"><img src="images/characters/turkey-tail.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Turkey Tail</h3><div class="k">Immune · Gut · Defense</div><p>Rich in antioxidants; supports the immune system and gut health.</p></div></div>
+      <div class="ing"><img src="images/characters/shiitake.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Shiitake</h3><div class="k">Heart · Immunity</div><p>Supports heart health, immune function and healthy, graceful aging.</p></div></div>
+      <div class="ing"><img src="images/characters/cordyceps.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Cordyceps</h3><div class="k">Energy · Stamina</div><p>Boosts energy, vitality and endurance while fighting fatigue naturally.</p></div></div>
+      <div class="ing"><img src="images/characters/chaga.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Chaga</h3><div class="k">Antioxidant · Detox</div><p>Supports cellular health, detox and a balanced inflammation response.</p></div></div>
+      <div class="ing"><img src="images/characters/reishi.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Reishi</h3><div class="k">Calm · Balance · Restore</div><p>Eases stress, supports restful sleep and promotes overall balance.</p></div></div>
+      <div class="ing"><img src="images/characters/ashwagandha.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Ashwagandha</h3><div class="k">Cortisol · Calm · Adaptogen</div><p>Helps balance cortisol, supports mood, resilience and restful sleep.</p></div></div>
     </div>
     <div class="ing-split reveal">
       <span class="eyebrow">Organic superfoods &amp; spices</span>
     </div>
-    <div class="ing-grid reveal">
-      <div class="ing"><img src="images/ingredients/raw-cacao.jpg" alt=""><div class="ing-copy"><h3>Raw Cacao</h3><div class="k">Mood · Antioxidant · Heart</div><p>Mood-enhancing and antioxidant-rich, with support for a healthy heart.</p></div></div>
-      <div class="ing"><img src="images/ingredients/dutch-cacao.jpg" alt=""><div class="ing-copy"><h3>Dutch Processed Cacao</h3><div class="k">Flavor · Antioxidants · Circulation</div><p>Deep, rich chocolate flavor with antioxidant support and a lift for circulation.</p></div></div>
-      <div class="ing"><img src="images/ingredients/ginger.jpg" alt=""><div class="ing-copy"><h3>Ginger</h3><div class="k">Digestion · Anti-inflammatory</div><p>Supports digestion, eases inflammation and soothes nausea.</p></div></div>
-      <div class="ing"><img src="images/ingredients/turmeric.jpg" alt=""><div class="ing-copy"><h3>Turmeric</h3><div class="k">Anti-inflammatory · Antioxidant</div><p>A powerful anti-inflammatory, rich in antioxidants.</p></div></div>
-      <div class="ing"><img src="images/ingredients/black-pepper.jpg" alt=""><div class="ing-copy"><h3>Black Pepper</h3><div class="k">Absorption · Metabolism</div><p>Helps the body absorb curcumin and supports a healthy metabolism.</p></div></div>
-      <div class="ing"><img src="images/ingredients/cayenne.jpg" alt=""><div class="ing-copy"><h3>Cayenne Pepper</h3><div class="k">Circulation · Metabolism · Heat</div><p>Boosts circulation, ignites metabolism and brings a natural heat.</p></div></div>
-      <div class="ing"><img src="images/ingredients/ceylon-cinnamon.jpg" alt=""><div class="ing-copy"><h3>Ceylon Cinnamon</h3><div class="k">Blood sugar · Metabolism</div><p>Helps balance blood sugar, supports metabolism and is gently anti-inflammatory.</p></div></div>
-      <div class="ing"><img src="images/ingredients/clove.jpg" alt=""><div class="ing-copy"><h3>Clove</h3><div class="k">Antimicrobial · Digestion</div><p>Antimicrobial support for digestion, and rich in antioxidants.</p></div></div>
+    <div class="ing-grid ing-grid--spices reveal">
+      <div class="ing"><img src="images/characters/raw-cacao.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Raw Cacao</h3><div class="k">Mood · Antioxidant · Heart</div><p>Mood-enhancing and antioxidant-rich, with support for a healthy heart.</p></div></div>
+      <div class="ing"><img src="images/characters/dutch-cacao.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Dutch Processed Cacao</h3><div class="k">Flavor · Antioxidants · Circulation</div><p>Deep, rich chocolate flavor with antioxidant support and a lift for circulation.</p></div></div>
+      <div class="ing"><img src="images/characters/ginger.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Ginger</h3><div class="k">Digestion · Anti-inflammatory</div><p>Supports digestion, eases inflammation and soothes nausea.</p></div></div>
+      <div class="ing"><img src="images/characters/turmeric.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Turmeric</h3><div class="k">Anti-inflammatory · Antioxidant</div><p>A powerful anti-inflammatory, rich in antioxidants.</p></div></div>
+      <div class="ing"><img src="images/characters/black-pepper.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Black Pepper</h3><div class="k">Absorption · Metabolism</div><p>Helps the body absorb curcumin and supports a healthy metabolism.</p></div></div>
+      <div class="ing"><img src="images/characters/cayenne.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Cayenne Pepper</h3><div class="k">Circulation · Metabolism · Heat</div><p>Boosts circulation, ignites metabolism and brings a natural heat.</p></div></div>
+      <div class="ing"><img src="images/characters/ceylon-cinnamon.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Ceylon Cinnamon</h3><div class="k">Blood sugar · Metabolism</div><p>Helps balance blood sugar, supports metabolism and is gently anti-inflammatory.</p></div></div>
+      <div class="ing"><img src="images/characters/clove.webp" alt="" width="288" height="384" loading="lazy" decoding="async"><div class="ing-copy"><h3>Clove</h3><div class="k">Antimicrobial · Digestion</div><p>Antimicrobial support for digestion, and rich in antioxidants.</p></div></div>
     </div>
   </div>
 </section>
@@ -608,11 +650,23 @@
 <section class="band" id="about">
   <div class="wrap">
     <div class="sec-head center reveal">
-      <span class="eyebrow">About us</span>
       <h2>About <em>us.</em></h2>
     </div>
-    <div class="page-copy reveal">
-      <p class="lede-copy">Run by two fabulous ladies out of London, Ontario.</p>
+    <div class="founder-panel reveal">
+      <div class="founder-portraits">
+        <figure>
+          <img src="images/characters/kendal.webp" alt="Crocheted portrait of Kendal" width="540" height="720" loading="lazy" decoding="async">
+          <figcaption>Kendal</figcaption>
+        </figure>
+        <figure>
+          <img src="images/characters/bettina.webp" alt="Crocheted portrait of Bettina" width="540" height="720" loading="lazy" decoding="async">
+          <figcaption>Bettina</figcaption>
+        </figure>
+      </div>
+      <div class="founder-copy">
+        <p>Run by two fabulous ladies out of London, Ontario.</p>
+        <p class="founder-placeholder">Your shared About Us blurb goes here.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -668,7 +722,7 @@
     </div>
     <div class="bb-right">
       <!-- direct to PayPal checkout (new tab) -->
-      <a href="https://www.paypal.com/ncp/payment/LU3HG5AQLKKJC" target="_blank" rel="noopener" class="btn btn-light bb-buy bb-buy-alt">1&nbsp;jar · $22.23</a>
+      <a href="https://www.paypal.com/ncp/payment/LU3HG5AQLKKJC" target="_blank" rel="noopener" class="btn btn-primary bb-buy">1&nbsp;jar · $22.23</a>
       <a href="https://www.paypal.com/ncp/payment/H3QYSLKAVYKU2" target="_blank" rel="noopener" class="btn btn-primary bb-buy">3-pack · $60.02</a>
     </div>
   </div>
