@@ -457,6 +457,18 @@
     .recipe-intro{min-height:0}
     .recipe-favourites{margin-top:36px}
   }
+  .wholesale-contact{
+    display:flex;align-items:center;gap:clamp(12px,3vw,20px);
+    margin:0 0 18px;padding:clamp(12px,3vw,20px);text-align:left;
+    background:#fff9ef;border:1px solid var(--line);border-radius:20px;
+  }
+  .wholesale-contact img{
+    width:clamp(82px,18vw,116px);height:auto;flex:none;border-radius:12px;
+  }
+  .wholesale-contact h3{
+    color:var(--plum);font-family:var(--serif);font-size:1.25rem;line-height:1.2;margin-bottom:6px;
+  }
+  .wholesale-contact p{color:var(--ink-soft);line-height:1.45}
   .contact-email{margin:0 0 36px;font-size:1.05rem}
   .contact-email a{color:var(--plum);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(83,52,141,.35)}
   .contact-email a:hover{border-bottom-color:var(--plum)}
@@ -921,6 +933,13 @@
       <h2>Say <em>hello.</em></h2>
     </div>
     <div class="page-copy">
+      <div class="wholesale-contact">
+        <img src="images/founders-market.webp" alt="Kendal and Bettina smiling together at a market" width="432" height="279" loading="lazy" decoding="async">
+        <div>
+          <h3>Wholesale &amp; by the cup</h3>
+          <p>Interested in carrying MUUD or serving it by the cup? Reach out to Kendal and Bettina to talk about bringing MUUD to your location.</p>
+        </div>
+      </div>
       <p class="contact-email">Email us at <a href="mailto:hello@muudelixir.com">hello@muudelixir.com</a></p>
       <form class="contact-form" action="mailto:hello@muudelixir.com" method="get">
         <input type="hidden" name="subject" value="Hello from the MUUD site">
